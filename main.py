@@ -24,6 +24,10 @@ def main() -> None:
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
     os.chmod(path, 0o644)
+    # Read back and verify what was written: the gate is on the file itself.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "entry file differs from the entry line"
 
 
 if __name__ == "__main__":
